@@ -1,0 +1,56 @@
+---input---
+fileprivate var body: some View { any(x) }
+nonisolated func f<each T>(_ x: any (A & B)) {}
+
+---tokens---
+'fileprivate' Keyword.Declaration
+' '           Text.Whitespace
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'body'        Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'some'        Keyword
+' '           Text.Whitespace
+'View'        Name
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'any'         Name
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text
+
+'nonisolated' Keyword.Reserved
+' '           Text.Whitespace
+'func'        Keyword.Declaration
+' '           Text.Whitespace
+'f'           Name.Function
+'<'           Punctuation
+'each'        Keyword
+' '           Text.Whitespace
+'T'           Name
+'>'           Punctuation
+'('           Punctuation
+'_'           Keyword.Constant
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'any'         Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'A'           Name
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+'B'           Name
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text

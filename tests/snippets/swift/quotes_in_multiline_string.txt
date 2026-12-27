@@ -1,0 +1,33 @@
+---input---
+let json = """
+  {"name": "\(name)", "empty": ""}
+  """
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'json'        Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'"""'         Literal.String
+'\n  {'       Literal.String
+'"'           Literal.String
+'name'        Literal.String
+'"'           Literal.String
+': '          Literal.String
+'"'           Literal.String
+'\\('         Literal.String.Interpol
+'name'        Name
+')'           Literal.String.Interpol
+'"'           Literal.String
+', '          Literal.String
+'"'           Literal.String
+'empty'       Literal.String
+'"'           Literal.String
+': '          Literal.String
+'"'           Literal.String
+'"'           Literal.String
+'}\n  '       Literal.String
+'"""'         Literal.String
+'\n'          Text

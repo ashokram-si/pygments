@@ -469,11 +469,13 @@ class SwiftLexer(RegexLexer):
                 'repeat', 'return', '#selector', 'switch', 'throw', 'try',
                 'where', 'while'), suffix=r'\b'),
              Keyword),
+            # only keywords before a type, as in `some View`
+            (r'(some|any|each)\b(?=[ \t]+[A-Z(])', Keyword),
             (r'@availability\([^)]+\)', Keyword.Reserved),
             (words((
                 'associativity', 'convenience', 'dynamic', 'didSet', 'final',
                 'get', 'indirect', 'infix', 'inout', 'lazy', 'left', 'mutating',
-                'none', 'nonmutating', 'optional', 'override', 'postfix',
+                'none', 'nonisolated', 'nonmutating', 'optional', 'override', 'postfix',
                 'precedence', 'prefix', 'Protocol', 'required', 'rethrows',
                 'right', 'set', 'throws', 'Type', 'unowned', 'weak', 'willSet',
                 '@availability', '@autoclosure', '@noreturn',
@@ -500,7 +502,8 @@ class SwiftLexer(RegexLexer):
             (r'(var|let)(\s+)([a-zA-Z_]\w*)', bygroups(Keyword.Declaration,
              Whitespace, Name.Variable)),
             (words((
-                'actor', 'associatedtype', 'class', 'deinit', 'enum', 'extension', 'func', 'import',
+                'actor', 'associatedtype', 'class', 'deinit', 'enum', 'extension',
+                'fileprivate', 'func', 'import',
                 'init', 'internal', 'let', 'operator', 'private', 'protocol', 'public',
                 'static', 'struct', 'subscript', 'typealias', 'var'), suffix=r'\b'),
              Keyword.Declaration)
@@ -541,6 +544,7 @@ class SwiftLexer(RegexLexer):
         ],
         'string-multi': [
             (r'"""', String, '#pop'),
+            (r'"', String),
             include("string-common"),
         ],
         'string-common': [
